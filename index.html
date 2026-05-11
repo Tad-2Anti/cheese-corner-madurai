@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEESE CORNER — Artisan Cheese Shop & Café, Madurai</title>
+<meta name="description" content="Cheese Corner Madurai — Artisan Cheese Shop & Café. Curated selection of fresh, aged and specialty cheeses. 4/4 Vallabhai Road, Madurai.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1: #2D6A4F;
+  --g2: #2C6A4E;
+  --g3: #2E6B50;
+  --g4: #2D6951;
+  --g5: #2B6A4F;
+  --cream: #F5F0E8;
+  --cream-d: #EDE8DF;
+  --white: #FAFAFA;
+  --black: #0A0A0A;
+  --text: #0A0A08;
+  --subtle: #555550;
+  --div: rgba(10,10,8,0.18);
+  --div-s: rgba(10,10,8,0.09);
+  --font: 'Cormorant Garamond', Georgia, serif;
+  --tr: 0.18em;
+  --trw: 0.26em;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:14px;font-weight:400;line-height:1.6;color:var(--text);background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font);cursor:pointer;border:none;background:none}
+*:focus-visible{outline:2px solid var(--g3);outline-offset:2px}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background 0.3s}
+#nav.on-green{background:var(--g1)}
+#nav.on-black{background:var(--black)}
+#nav.scrolled{background:var(--cream)}
+.ni{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 60px 14px;gap:30px}
+.nl,.nr{display:flex;align-items:center;gap:32px}
+.nr{justify-content:flex-end}
+.nl a,.nr a,.nl span,.nr span{font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;color:var(--text);cursor:pointer;transition:opacity 0.2s}
+#nav.on-green .nl a,#nav.on-green .nr a,#nav.on-green .nl span,#nav.on-green .nr span,
+#nav.on-black .nl a,#nav.on-black .nr a,#nav.on-black .nl span,#nav.on-black .nr span{color:var(--text)}
+#nav.on-black .nl a,#nav.on-black .nr a,#nav.on-black .nl span,#nav.on-black .nr span{color:var(--white)}
+.nl a:hover,.nr a:hover,.nl span:hover,.nr span:hover{opacity:0.55}
+.logo{font-size:19px;letter-spacing:var(--tr);text-transform:uppercase;font-weight:400;text-align:center;cursor:pointer;color:var(--text);white-space:nowrap}
+#nav.on-green .logo{color:var(--text)}
+#nav.on-black .logo{color:var(--white)}
+.nd{height:1px;background:var(--div);margin:0 60px}
+#nav.on-green .nd{background:rgba(10,10,8,0.3)}
+#nav.on-black .nd{background:rgba(250,250,250,0.15)}
+#nav.scrolled .nd{background:var(--div)}
+.srch{display:flex;align-items:center;color:inherit}
+.srch svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* PAGES */
+.pg{display:none}
+.pg.active{display:block}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--g1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 30px 80px}
+.hero-title{font-size:clamp(56px,9vw,100px);font-weight:300;line-height:1.0;color:var(--text);letter-spacing:-0.01em}
+.hero-line{width:1px;height:140px;background:rgba(10,10,8,0.4);margin:50px auto 40px}
+.hero-sub{font-size:12px;letter-spacing:var(--trw);text-transform:uppercase;color:var(--text);line-height:2.4}
+.hero-sub sup{font-size:9px;vertical-align:super;letter-spacing:0}
+
+/* SPLIT SECTION */
+.split{background:var(--cream);border-bottom:1px solid var(--div)}
+.split-g{display:grid;grid-template-columns:1fr 1px 1fr;min-height:520px}
+.split-c{padding:80px 90px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sdiv{background:var(--div-s)}
+.sc-h{font-size:22px;font-weight:400;letter-spacing:var(--tr);text-transform:uppercase;line-height:1.2;margin-bottom:12px}
+.sc-it{font-size:16px;font-style:italic;font-weight:300;color:var(--subtle);margin-bottom:28px;cursor:pointer}
+.sc-it:hover{opacity:0.65}
+.sc-img{width:100%;max-width:310px;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:22px;background:var(--cream-d)}
+.sc-list{font-size:15px;font-weight:300;line-height:2.1;color:var(--text)}
+
+/* INFO SECTION */
+.info{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--div-s);border-bottom:1px solid var(--div-s);background:var(--cream)}
+.info-ph{min-height:600px;width:100%;height:100%;object-fit:cover;display:block}
+.info-txt{padding:100px 70px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border-left:1px solid var(--div-s)}
+.info-h{font-size:clamp(30px,4vw,52px);font-weight:400;line-height:1.1;margin-bottom:36px}
+.info-p{font-size:15px;font-weight:300;line-height:1.85;margin-bottom:18px}
+.info-a{color:var(--g5);font-style:italic}
+.info-a:hover{text-decoration:underline}
+.rdm{font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;margin-top:22px;cursor:pointer;transition:opacity 0.2s}
+.rdm:hover{opacity:0.55}
+
+/* HOURS */
+.hours{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--div-s)}
+.hrs-l{padding:90px 80px}
+.hrs-h{font-size:clamp(44px,7vw,88px);font-weight:400;letter-spacing:var(--tr);text-transform:uppercase;line-height:1.0;margin-bottom:70px}
+.hrs-addr{font-size:14px;font-weight:300;line-height:2;margin-bottom:50px}
+.hrs-addr em{font-style:italic;font-size:13px}
+.hrs-tbl{display:grid;grid-template-columns:auto auto;gap:2px 52px;font-size:14px;font-weight:300;line-height:2.1;margin-bottom:28px}
+.hrs-tbl .day{font-weight:400}
+.hrs-note{font-size:13px;font-weight:300;line-height:1.85}
+.hrs-note a{color:var(--g5);font-style:italic}
+.hrs-note a:hover{text-decoration:underline}
+.hrs-r{min-height:500px;width:100%;height:100%;object-fit:cover;display:block}
+
+/* FULL BLEED */
+.fb{width:100%;height:68vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.fb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fb>.fb-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.3)}
+
+/* NEWSLETTER */
+.nl-sec{background:var(--cream);text-align:center;padding:72px 20px;border-top:1px solid var(--div-s);border-bottom:1px solid var(--div-s)}
+.nl-h{font-size:20px;letter-spacing:var(--trw);text-transform:uppercase;margin-bottom:18px}
+.nl-form{display:flex;align-items:center;justify-content:center}
+.nl-p{font-size:18px;font-weight:300;color:var(--subtle)}
+.nl-input{font-family:var(--font);font-size:16px;font-style:italic;color:var(--g5);background:none;border:none;outline:none;padding:10px 14px;width:260px;text-align:center}
+.nl-input::placeholder{color:var(--g5);opacity:0.7}
+
+/* FOOTER */
+footer{background:var(--white);padding:0 60px}
+.ft-logo{text-align:center;padding:52px 0 36px;border-top:1px solid var(--div-s);font-size:52px}
+.ft-contact{text-align:center;font-size:13px;font-weight:300;line-height:2.4;color:var(--subtle);padding-bottom:44px;border-bottom:1px solid var(--div-s);margin-bottom:28px}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-bottom:36px}
+.ft-links{display:flex;gap:28px;font-size:11px;letter-spacing:var(--tr);text-transform:uppercase}
+.ft-links span{cursor:pointer;transition:opacity 0.2s}
+.ft-links span:hover{opacity:0.45}
+.ft-cta{font-size:20px;letter-spacing:var(--trw);text-transform:uppercase;cursor:pointer}
+
+/* MENU PAGE */
+.menu-pg{background:var(--black);min-height:100vh;padding-top:80px;color:var(--white)}
+.menu-hero{text-align:center;padding:70px 30px 50px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.menu-ttl{font-size:clamp(52px,11vw,130px);font-weight:400;letter-spacing:var(--trw);text-transform:uppercase}
+.menu-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;padding:0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.mc{background:var(--white);padding:60px 52px;color:var(--text)}
+.mc-title{font-size:12px;letter-spacing:var(--trw);text-transform:uppercase;margin-bottom:28px;font-weight:400;border-bottom:1px solid var(--div-s);padding-bottom:12px}
+.ms-lbl{font-size:11px;letter-spacing:var(--tr);text-transform:uppercase;color:var(--subtle);margin:22px 0 6px;font-weight:400}
+.mi{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:14px;font-weight:300;border-bottom:1px solid rgba(10,10,8,0.05)}
+.mi-n{flex:1;padding-right:16px}
+.mi-d{font-size:11px;font-style:italic;color:var(--subtle);display:block;margin-top:1px}
+.mi-p{font-size:13px;font-weight:400;white-space:nowrap}
+.menu-ph{width:100%;min-height:700px;object-fit:cover;display:block}
+.menu-foot{text-align:center;padding:40px;font-size:32px;opacity:0.12;border-top:1px solid rgba(255,255,255,0.08)}
+
+/* SHOP PAGE */
+.shop-pg{background:var(--cream);min-height:100vh;padding-top:80px}
+.cat-bar{background:var(--cream);border-bottom:1px solid var(--text);padding:0 60px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:66px;z-index:100}
+.cats{display:flex}
+.cat-btn{font-size:11px;letter-spacing:var(--tr);text-transform:uppercase;padding:14px 18px;cursor:pointer;font-family:var(--font);color:var(--text);background:none;border:none;border-bottom:2px solid transparent;transition:opacity 0.2s}
+.cat-btn:hover{opacity:0.55}
+.cat-btn.active{border-bottom-color:var(--text)}
+.flt-btn{font-size:11px;letter-spacing:var(--tr);text-transform:uppercase;cursor:pointer;font-family:var(--font);background:none;border:none;padding:14px 0;display:flex;align-items:center;gap:6px}
+.flt-btn:hover{opacity:0.55}
+.flt-panel{background:var(--cream);border-bottom:1px solid var(--div-s);display:none;padding:40px 60px}
+.flt-panel.open{display:grid;grid-template-columns:repeat(4,1fr) 1px 1.5fr}
+.flt-col-h{font-size:11px;letter-spacing:var(--tr);text-transform:uppercase;margin-bottom:14px;font-weight:400}
+.flt-col-h em{font-style:italic;font-weight:300;text-transform:none;letter-spacing:0}
+.ftag{font-size:14px;font-weight:300;line-height:2.1;cursor:pointer;display:block;transition:opacity 0.2s}
+.ftag:hover{opacity:0.45}
+.fdiv{background:var(--div-s)}
+.fright{padding-left:40px;display:flex;flex-direction:column}
+.fr-hdr{font-size:11px;letter-spacing:var(--tr);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:18px}
+.fr-rst{color:var(--g5);cursor:pointer}
+.fr-rst:hover{text-decoration:underline}
+.frow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--div-s);font-size:11px;letter-spacing:var(--tr);text-transform:uppercase}
+.frow-v{font-size:12px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--subtle)}
+.shop-h{text-align:center;font-size:20px;font-weight:400;letter-spacing:var(--trw);text-transform:uppercase;padding:56px 20px 32px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:0 60px}
+.prod{padding:28px 24px;border-right:1px solid var(--div-s);cursor:pointer;transition:opacity 0.2s}
+.prod:nth-child(3n){border-right:none}
+.prod:hover{opacity:0.7}
+.prod-ph{width:100%;aspect-ratio:3/4;overflow:hidden;margin-bottom:16px;background:var(--cream-d)}
+.prod-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-type{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--subtle);margin-bottom:4px}
+.prod-name{font-size:15px;font-weight:300;margin-bottom:4px}
+.prod-price{font-size:14px;font-weight:400}
+
+/* ABOUT PAGE */
+.about-pg{background:var(--cream);min-height:100vh;padding-top:80px}
+.about-hdr{padding:70px 80px;border-bottom:1px solid var(--div-s)}
+.about-lbl{font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;margin-bottom:14px}
+.about-ttl{font-size:clamp(34px,5vw,68px);font-weight:400;line-height:1.05;margin-bottom:24px}
+.about-body{font-size:16px;font-weight:300;line-height:1.85;max-width:580px}
+.about-pgrid{display:grid;grid-template-columns:1fr 1fr}
+.about-ph{height:480px;object-fit:cover;display:block;width:100%}
+.about-txt-s{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--div-s)}
+.about-empty{padding:80px 70px;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:0.3}
+.about-txt-r{padding:70px 60px;border-left:1px solid var(--div-s)}
+.about-txt-r h2{font-size:30px;font-weight:400;margin-bottom:22px}
+.about-txt-r p{font-size:15px;font-weight:300;line-height:1.85;margin-bottom:18px;color:var(--subtle)}
+.about-banner{min-height:380px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.about-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-banner>.ab-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5)}
+.ab-cap{font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.65);position:relative;z-index:1}
+
+/* EVENTS PAGE */
+.events-pg{background:var(--cream);min-height:100vh;padding-top:80px}
+.ev-hero{background:var(--black);color:var(--white);padding:90px 60px 60px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.08)}
+.ev-hero h1{font-size:clamp(36px,6vw,82px);font-weight:400;letter-spacing:var(--tr);text-transform:uppercase;line-height:1.1;margin-bottom:16px}
+.ev-hero p{font-size:16px;font-style:italic;font-weight:300;color:rgba(255,255,255,0.55)}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--div-s);padding:1px}
+.ev-card{background:var(--cream);padding:70px 60px}
+.ev-card h2{font-size:26px;font-weight:400;margin-bottom:16px}
+.ev-card p{font-size:15px;font-weight:300;line-height:1.85;color:var(--subtle);margin-bottom:24px}
+.ev-btn{font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;background:var(--g1);color:var(--text);padding:10px 28px;display:inline-block;cursor:pointer;font-family:var(--font);transition:background 0.2s;border:none}
+.ev-btn:hover{background:var(--g2)}
+
+/* RESERVATIONS */
+.res-pg{background:var(--cream);min-height:100vh;padding-top:80px;display:grid;grid-template-columns:1fr 1fr}
+.res-l{padding:60px 70px;border-bottom:1px solid var(--div-s)}
+.res-ttl{font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;margin-bottom:52px}
+.res-widget{background:var(--white);border:1px solid var(--div);padding:28px;max-width:300px;margin-bottom:28px}
+.res-wh{font-size:16px;font-weight:400;text-align:center;margin-bottom:20px}
+.res-field{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--div);margin-bottom:8px;font-size:14px;font-weight:300}
+.res-field select,.res-field input{font-family:var(--font);font-size:14px;border:none;background:none;outline:none;flex:1;color:var(--text)}
+.res-sub{width:100%;padding:13px;background:var(--text);color:var(--white);font-family:var(--font);font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s}
+.res-sub:hover{background:var(--g1)}
+.res-r{padding:60px 60px;border-left:1px solid var(--div-s)}
+.res-ih{font-size:13px;letter-spacing:var(--tr);text-transform:uppercase;margin-bottom:18px}
+.res-ip{font-size:15px;font-weight:300;line-height:1.9;margin-bottom:16px}
+.res-ip a{color:var(--g5);font-style:italic}
+.res-list{list-style:none;margin:12px 0}
+.res-list li{font-size:12px;letter-spacing:var(--tr);text-transform:uppercase;line-height:2.4;padding-left:14px;position:relative}
+.res-list li::before{content:'●';position:absolute;left:0;font-size:5px;top:9px}
+
+/* CONTACT */
+.contact-pg{background:var(--cream);min-height:100vh;padding-top:80px}
+.contact-inner{display:grid;grid-template-columns:1fr 1px 1fr;border-bottom:1px solid var(--div-s)}
+.ct-map-col{padding:60px}
+.map-ph{width:100%;height:320px;background:#d4ddd8;border:1px solid var(--div-s);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:12px;letter-spacing:0.1em;color:var(--subtle)}
+.map-streets{position:absolute;inset:0;opacity:0.4;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.6) 0px,rgba(255,255,255,0.6) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(90deg,rgba(255,255,255,0.6) 0px,rgba(255,255,255,0.6) 1px,transparent 1px,transparent 60px)}
+.map-pin{position:absolute;width:44px;height:44px;background:var(--g1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,0.25)}
+.ct-div{background:var(--div-s)}
+.ct-info{padding:60px 70px}
+.ct-h{font-size:clamp(22px,3vw,40px);font-weight:400;margin-bottom:60px}
+.ct-grid{border-left:1px solid var(--div-s);padding-left:28px}
+.ct-row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--div-s);font-size:13px}
+.ct-lbl{font-size:11px;letter-spacing:var(--tr);text-transform:uppercase;font-weight:400}
+.ct-val{font-weight:300}
+
+/* CART DRAWER */
+.cart-ov{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.cart-ov.open{opacity:1;pointer-events:all}
+.cart-drw{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:95vw;background:var(--black);color:var(--white);z-index:2001;transform:translateX(100%);transition:transform 0.3s;display:flex;flex-direction:column}
+.cart-drw.open{transform:translateX(0)}
+.cart-hdr{display:flex;justify-content:space-between;align-items:center;padding:40px 28px 28px}
+.cart-ttl{font-size:20px;font-weight:400;letter-spacing:var(--trw);text-transform:uppercase}
+.cart-x{font-size:18px;cursor:pointer;color:var(--white);transition:opacity 0.2s;background:none;border:none;line-height:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px}
+.cart-x:hover{opacity:0.45}
+.cart-body{flex:1;display:flex;align-items:center;justify-content:center}
+.cart-empty{font-size:16px;font-style:italic;font-weight:300}
+.cart-foot{padding:20px 28px 36px}
+.cart-cont{width:100%;padding:15px;background:var(--g1);color:var(--text);font-family:var(--font);font-size:11px;letter-spacing:var(--trw);text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;font-weight:400}
+.cart-cont:hover{background:var(--g2)}
+
+/* === HAMBURGER + MOBILE NAV === */
+.ham-btn{display:none;background:none;border:none;cursor:pointer;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center;color:inherit;font-size:22px;line-height:1}
+#nav.on-black .ham-btn{color:var(--white)}
+.mob-nav{display:none;position:fixed;inset:0;background:var(--cream);z-index:1100;flex-direction:column;align-items:center;justify-content:center;overflow:auto}
+.mob-nav.open{display:flex}
+.mob-nav-inner{display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center;padding:80px 24px}
+.mob-nav-inner span{font-size:28px;font-weight:400;letter-spacing:var(--tr);text-transform:uppercase;cursor:pointer;color:var(--text);transition:opacity 0.2s;min-height:44px;display:flex;align-items:center}
+.mob-nav-inner span:hover{opacity:0.55}
+.mob-nav-x{position:absolute;top:20px;right:20px;font-size:20px;background:none;border:none;cursor:pointer;padding:12px;min-width:44px;min-height:44px;color:var(--text);display:flex;align-items:center;justify-content:center}
+
+/* === MOBILE (≤767px) === */
+@media(max-width:767px){
+  /* NAV */
+  .ham-btn{display:flex}
+  .nl span{display:none}
+  .nr span:not(.cart-lnk){display:none}
+  .ni{padding:12px 16px;gap:8px}
+  .nd{margin:0 16px}
+  .logo{font-size:13px}
+  .nr{gap:12px}
+
+  /* HERO */
+  .hero{padding-top:120px;padding-bottom:60px}
+  .hero-title{font-size:clamp(44px,13vw,64px);line-height:80px}
+  .hero-sub{font-size:10px}
+  .hero-line{height:80px;margin:36px auto 28px}
+
+  /* SPLIT SECTION */
+  .split-g{grid-template-columns:1fr;min-height:auto}
+  .sdiv{display:none}
+  .split-c{padding:48px 24px}
+  .split-c:first-child{border-bottom:1px solid var(--div-s)}
+  .sc-img{max-width:100%}
+
+  /* INFO SECTION */
+  .info{grid-template-columns:1fr}
+  .info-ph{min-height:280px}
+  .info-txt{padding:40px 24px;border-left:none;border-top:1px solid var(--div-s)}
+  .info-h{font-size:clamp(26px,7vw,36px)}
+
+  /* HOURS */
+  .hours{grid-template-columns:1fr}
+  .hrs-l{padding:48px 24px}
+  .hrs-h{font-size:clamp(36px,10vw,56px);margin-bottom:40px}
+  .hrs-r{min-height:280px}
+  .hrs-tbl{gap:2px 28px}
+
+  /* FULL BLEED */
+  .fb{height:50vw;min-height:240px;max-height:360px}
+
+  /* NEWSLETTER */
+  .nl-sec{padding:48px 16px}
+
+  /* FOOTER */
+  footer{padding:0 24px}
+  .ft-bot{flex-direction:column;align-items:center;text-align:center}
+  .ft-links{gap:18px;flex-wrap:wrap;justify-content:center}
+
+  /* MENU PAGE */
+  .menu-ttl{font-size:clamp(40px,12vw,80px)}
+  .menu-cards{grid-template-columns:1fr}
+  .menu-ph{display:none}
+  .mc{padding:40px 24px}
+
+  /* SHOP PAGE */
+  .cat-bar{padding:0;overflow:hidden}
+  .cats{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px 4px;white-space:nowrap;display:flex}
+  .cat-btn{white-space:nowrap;flex-shrink:0}
+  .flt-btn{display:none}
+  .prod-grid{grid-template-columns:1fr 1fr;padding:0 12px}
+  .prod{padding:16px 10px}
+  .prod:nth-child(3n){border-right:1px solid var(--div-s)}
+  .prod:nth-child(2n){border-right:none}
+  .shop-h{padding:40px 16px 24px}
+
+  /* ABOUT PAGE */
+  .about-hdr{padding:48px 24px}
+  .about-ttl{font-size:clamp(28px,8vw,44px)}
+  .about-pgrid{grid-template-columns:1fr}
+  .about-ph{height:260px}
+  .about-txt-s{grid-template-columns:1fr}
+  .about-empty{display:none}
+  .about-txt-r{padding:40px 24px;border-left:none;border-top:1px solid var(--div-s)}
+  .about-banner{min-height:280px}
+
+  /* EVENTS PAGE */
+  .ev-grid{grid-template-columns:1fr}
+  .ev-card{padding:48px 24px}
+  .ev-hero{padding:60px 24px 40px}
+  .ev-hero h1{font-size:clamp(28px,8vw,48px)}
+
+  /* RESERVATIONS */
+  .res-pg{display:block}
+  .res-l{padding:40px 24px;border-bottom:1px solid var(--div-s)}
+  .res-r{padding:40px 24px;border-left:none;border-top:1px solid var(--div-s)}
+  .res-widget{max-width:100%}
+
+  /* CONTACT */
+  .contact-inner{grid-template-columns:1fr}
+  .ct-map-col{padding:40px 24px}
+  .ct-div{height:1px;width:auto}
+  .ct-info{padding:40px 24px}
+  .ct-h{font-size:clamp(22px,6vw,32px)}
+  .ct-row{grid-template-columns:110px 1fr}
+
+  /* CART */
+  .cart-drw{width:100vw;max-width:100vw}
+  .cart-x{min-width:44px;min-height:44px;padding:12px}
+
+  /* TYPOGRAPHY */
+  h1,h2,h3,.hero-title,.logo{overflow-wrap:break-word}
+}
+
+/* === TABLET (768px–1023px) === */
+@media(min-width:768px) and (max-width:1023px){
+  .ni{padding:14px 30px 10px;gap:16px}
+  .logo{font-size:16px}
+  .nd{margin:0 30px}
+  .nl span:nth-child(n+4){display:none}
+  .nr span:nth-child(2){display:none}
+  .split-c{padding:40px 40px}
+  .info-ph{min-height:400px}
+  .menu-cards{grid-template-columns:1fr 1fr}
+  .menu-ph{display:none}
+  .prod-grid{grid-template-columns:1fr 1fr;padding:0 30px}
+  .cat-bar{padding:0 30px}
+  .flt-panel.open{grid-template-columns:1fr 1fr;gap:28px}
+  .flt-panel.open .fdiv{display:none}
+  .fright{padding-left:0}
+  .about-hdr{padding:60px 40px}
+  .ev-card{padding:48px 40px}
+  .res-l,.res-r{padding:48px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" class="on-green" role="navigation" aria-label="Main navigation">
+  <div class="ni">
+    <div class="nl">
+      <button class="ham-btn" id="ham-btn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
+      <span onclick="go('about')">About</span>
+      <span onclick="go('menu')">Menu</span>
+      <span onclick="go('shop')">Shop</span>
+      <span onclick="go('events')">Private Events</span>
+    </div>
+    <div>
+      <span class="logo" onclick="go('home')" role="link" tabindex="0" aria-label="Cheese Corner Madurai — Home">CHEESE CORNER MADURAI</span>
+    </div>
+    <div class="nr">
+      <span onclick="go('res')">Reservations</span>
+      <span onclick="go('events')">Cheese Events</span>
+      <span class="cart-lnk" onclick="openCart()" role="button" tabindex="0" aria-label="Open cart">CART (0)</span>
+      <button class="srch" aria-label="Search" onclick="return false">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nd"></div>
+</nav>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="mob-nav" id="mob-nav" aria-hidden="true">
+  <button class="mob-nav-x" onclick="toggleMobileNav()" aria-label="Close navigation menu">✕</button>
+  <nav class="mob-nav-inner">
+    <span onclick="go('about');toggleMobileNav()">About</span>
+    <span onclick="go('menu');toggleMobileNav()">Menu</span>
+    <span onclick="go('shop');toggleMobileNav()">Shop</span>
+    <span onclick="go('events');toggleMobileNav()">Private Events</span>
+    <span onclick="go('res');toggleMobileNav()">Reservations</span>
+    <span onclick="go('events');toggleMobileNav()">Cheese Events</span>
+  </nav>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="pg-home" class="pg active">
+
+  <section class="hero" aria-label="Hero — Cheese Corner Madurai">
+    <h1 class="hero-title">Cheese<br>Corner</h1>
+    <div class="hero-line" aria-hidden="true"></div>
+    <p class="hero-sub">
+      ARTISAN CHEESE SHOP<sup class="hero-sub sup">1</sup><br>
+      &amp; CAFÉ<sup>2</sup> — OPENING SOON
+    </p>
+  </section>
+
+  <section class="split" aria-label="Shop and Services">
+    <div class="split-g">
+      <div class="split-c">
+        <h2 class="sc-h">SHOP THE<br>COLLECTION</h2>
+        <p class="sc-it">Updated weekly</p>
+        <img class="sc-img" src="https://plus.unsplash.com/premium_photo-1664298141065-cedbc1d1d69b?w=620&q=85&auto=format&fit=crop" alt="Fresh cheese wheels ready for aging in a cheese shop" loading="eager">
+        <p class="sc-list">
+          — Fresh Cheeses — Aged Varieties — Specialty —<br>
+          — Mix Packs — Accompaniments — Gift Boxes —
+        </p>
+      </div>
+      <div class="sdiv" aria-hidden="true"></div>
+      <div class="split-c">
+        <h2 class="sc-h">EXPLORE OUR<br>SERVICES</h2>
+        <p class="sc-it" onclick="go('contact')">Contact Us</p>
+        <img class="sc-img" src="https://plus.unsplash.com/premium_photo-1700145523789-764a456e6034?w=620&q=85&auto=format&fit=crop" alt="Wine and cheese tasting with crackers and nuts" loading="eager">
+        <p class="sc-list">
+          — The Shop — Events —<br>
+          Private Tastings &amp; Pairings<br>
+          — Cheese Club — Gift Hampers —
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" aria-label="About Artisan Cheese">
+    <img class="info-ph" src="https://plus.unsplash.com/premium_photo-1682145554909-51bb4f75271a?w=1200&q=85&auto=format&fit=crop" alt="Artisan cheese wheel held during the aging process" loading="lazy">
+    <div class="info-txt">
+      <h2 class="info-h">WHAT IS<br>ARTISAN CHEESE?</h2>
+      <p class="info-p">Artisan cheese is crafted using <a class="info-a" href="#" onclick="return false">time-honoured traditions</a> and the finest milk, cultured with care and aged with <a class="info-a" href="#" onclick="return false">little to no intervention.</a></p>
+      <p class="info-p">Unlike mass-produced varieties, artisan cheese reflects the unique character of its origin — the provenance of milk, the hands of the cheesemaker, and the patience of the ageing cave. Cheese Corner brings you a curated selection from the finest producers across India and the world.</p>
+      <p class="info-p">At Cheese Corner Madurai you will find an elegant and dynamic collection of the highest quality and most coveted artisan cheeses, from buttery Brie to sharp Cheddar, smoky Gouda to tangy Feta.</p>
+      <span class="rdm" onclick="go('about')" tabindex="0" role="link">READ MORE</span>
+    </div>
+  </section>
+
+  <section class="hours" aria-label="Opening Hours">
+    <div class="hrs-l">
+      <h2 class="hrs-h">OPENING<br>HOURS</h2>
+      <div class="hrs-addr">
+        <p>4/4, Vallabhai Road, Chokkikulam</p>
+        <p>Madurai – 625002</p>
+        <em>94895 31976</em>
+      </div>
+      <div class="hrs-tbl">
+        <span class="day">Monday</span><span>10AM – 8PM</span>
+        <span class="day">Tuesday</span><span>10AM – 8PM</span>
+        <span class="day">Wednesday</span><span>10AM – 8PM</span>
+        <span class="day">Thursday</span><span>10AM – 8PM</span>
+        <span class="day">Friday</span><span>10AM – 9PM</span>
+        <span class="day">Saturday</span><span>10AM – 9PM</span>
+        <span class="day">Sunday</span><span>11AM – 7PM</span>
+      </div>
+      <p class="hrs-note">
+        Visit our <a href="#" onclick="go('shop');return false;">online shop</a> 24/7 to purchase cheese for delivery or in-store pick-up.<br><br>
+        Walk-ins are always welcome! For a guided tasting, <a href="#" onclick="go('res');return false;">make a reservation here</a>. Our outdoor space is first come, first serve.
+      </p>
+    </div>
+    <img class="hrs-r" src="https://images.unsplash.com/photo-1641939650612-0ea78a6993ea?w=1200&q=85&auto=format&fit=crop" alt="Cheese Corner store interior with a colourful cheese display" loading="lazy">
+  </section>
+
+  <div class="fb" role="img" aria-label="Artisan cheese board with crackers, honey and accompaniments">
+    <img src="https://images.unsplash.com/photo-1668094497457-29f4bd775c95?w=1600&q=85&auto=format&fit=crop" alt="Elegant cheese board with crackers, grapes and gourmet accompaniments" loading="lazy">
+    <div class="fb-overlay"></div>
+  </div>
+
+  <section class="nl-sec" aria-label="Newsletter signup">
+    <h2 class="nl-h">STAY UPDATED</h2>
+    <form class="nl-form" onsubmit="return false" aria-label="Email newsletter">
+      <span class="nl-p">(</span>
+      <input type="email" class="nl-input" placeholder="enter your email address" aria-label="Email address">
+      <span class="nl-p">)</span>
+    </form>
+  </section>
+
+  <footer>
+    <div class="ft-logo" role="img" aria-label="Cheese Corner logo">🧀</div>
+    <div class="ft-contact">
+      <p>info@cheesecorner.in</p>
+      <p>@cheesecorner.in</p>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-links">
+        <span>Privacy</span>
+        <span>My Account</span>
+        <span onclick="go('shop')">Gift Boxes</span>
+      </div>
+      <span class="ft-cta" onclick="go('contact')">CONTACT</span>
+      <div class="ft-links">
+        <span>FAQ</span>
+        <span onclick="go('about')">Cheese Types</span>
+        <span>Glossary</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ MENU ═══════════ -->
+<div id="pg-menu" class="pg">
+  <div class="menu-pg">
+    <div class="menu-hero">
+      <h1 class="menu-ttl">MENU</h1>
+    </div>
+    <div class="menu-cards">
+      <!-- DAYTIME CARD -->
+      <div class="mc">
+        <div class="mc-title">DAYTIME — CHEESE CAFÉ</div>
+        <div class="ms-lbl">To Start</div>
+        <div class="mi"><span class="mi-n">House Bread &amp; Butter<span class="mi-d">sourdough, cultured butter</span></span><span class="mi-p">₹99</span></div>
+        <div class="mi"><span class="mi-n">Assorted Crackers &amp; Dips<span class="mi-d">seasonal selection</span></span><span class="mi-p">₹149</span></div>
+        <div class="mi"><span class="mi-n">Chutney &amp; Preserve<span class="mi-d">fig jam, mango chutney</span></span><span class="mi-p">₹129</span></div>
+        <div class="ms-lbl">Cheese Boards</div>
+        <div class="mi"><span class="mi-n">Soft Board<span class="mi-d">brie, camembert, ricotta, mascarpone</span></span><span class="mi-p">₹699</span></div>
+        <div class="mi"><span class="mi-n">Aged Board<span class="mi-d">gouda, cheddar, parmesan, edam</span></span><span class="mi-p">₹799</span></div>
+        <div class="mi"><span class="mi-n">The Cheese Corner Board<span class="mi-d">chef's seasonal selection</span></span><span class="mi-p">₹999</span></div>
+        <div class="mi"><span class="mi-n">Indian Cheese Board<span class="mi-d">paneer, smoked paneer, herbed chhana</span></span><span class="mi-p">₹549</span></div>
+        <div class="ms-lbl">Small Plates</div>
+        <div class="mi"><span class="mi-n">Caprese<span class="mi-d">buffalo mozzarella, heirloom tomato, basil oil</span></span><span class="mi-p">₹349</span></div>
+        <div class="mi"><span class="mi-n">Mac &amp; Cheese<span class="mi-d">emmental, gouda, black pepper, panko</span></span><span class="mi-p">₹299</span></div>
+        <div class="mi"><span class="mi-n">Grilled Cheese Sandwich<span class="mi-d">cheddar, mozzarella, sourdough</span></span><span class="mi-p">₹229</span></div>
+        <div class="mi"><span class="mi-n">Cheese Dosa<span class="mi-d">fermented batter, cheddar, ghee</span></span><span class="mi-p">₹199</span></div>
+        <div class="mi"><span class="mi-n">Cheese Quesadilla<span class="mi-d">pepper jack, fresh salsa</span></span><span class="mi-p">₹249</span></div>
+        <div class="ms-lbl">Drinks</div>
+        <div class="mi"><span class="mi-n">Chai / Filter Coffee</span><span class="mi-p">₹99</span></div>
+        <div class="mi"><span class="mi-n">Artisan Lemonade</span><span class="mi-p">₹129</span></div>
+        <div class="mi"><span class="mi-n">Fresh Juice</span><span class="mi-p">₹149</span></div>
+      </div>
+      <!-- EVENING CARD -->
+      <div class="mc">
+        <div class="mc-title">EVENINGS — CHEESE &amp; PAIRING</div>
+        <div class="ms-lbl">To Share</div>
+        <div class="mi"><span class="mi-n">House Bread &amp; Butter</span><span class="mi-p">₹99</span></div>
+        <div class="mi"><span class="mi-n">Marinated Olives &amp; Pickles</span><span class="mi-p">₹149</span></div>
+        <div class="mi"><span class="mi-n">Crackers &amp; Seasonal Crudité</span><span class="mi-p">₹129</span></div>
+        <div class="ms-lbl">Cheese &amp; Charcuterie</div>
+        <div class="mi"><span class="mi-n">Tasting Flight — 3 Cheeses<span class="mi-d">curated daily by our fromager</span></span><span class="mi-p">₹499</span></div>
+        <div class="mi"><span class="mi-n">Grand Plateau<span class="mi-d">5 cheeses, accompaniments, bread</span></span><span class="mi-p">₹1199</span></div>
+        <div class="mi"><span class="mi-n">Smoked Cheese Platter<span class="mi-d">smoked edam, gouda, mozzarella</span></span><span class="mi-p">₹799</span></div>
+        <div class="ms-lbl">Warm Plates</div>
+        <div class="mi"><span class="mi-n">Baked Brie<span class="mi-d">honey, walnuts, figs, rosemary</span></span><span class="mi-p">₹549</span></div>
+        <div class="mi"><span class="mi-n">Raclette (for 2)<span class="mi-d">melted raclette, potatoes, cornichons</span></span><span class="mi-p">₹899</span></div>
+        <div class="mi"><span class="mi-n">Cacio e Pepe Pasta<span class="mi-d">parmesan, black pepper, olive oil</span></span><span class="mi-p">₹349</span></div>
+        <div class="mi"><span class="mi-n">Lasagna<span class="mi-d">béchamel, mozzarella, parmesan</span></span><span class="mi-p">₹399</span></div>
+        <div class="mi"><span class="mi-n">Cheese Omelette<span class="mi-d">gouda, cheddar, herbs</span></span><span class="mi-p">₹249</span></div>
+        <div class="ms-lbl">Fondue</div>
+        <div class="mi"><span class="mi-n">Classic Fondue (for 2)<span class="mi-d">gruyere, emmental, white wine, bread</span></span><span class="mi-p">₹699</span></div>
+        <div class="mi"><span class="mi-n">Spicy Indian Fondue<span class="mi-d">cheddar, green chilli, cumin, papad</span></span><span class="mi-p">₹649</span></div>
+      </div>
+      <!-- PHOTO COL -->
+      <img class="menu-ph" src="https://images.unsplash.com/photo-1635924210828-ccbe493b6e1d?w=800&q=85&auto=format&fit=crop" alt="Melted raclette cheese being cut at Borough Market, dark moody setting" loading="lazy">
+    </div>
+    <div class="menu-foot">🧀</div>
+  </div>
+</div>
+
+<!-- ═══════════ SHOP ═══════════ -->
+<div id="pg-shop" class="pg">
+  <div class="shop-pg">
+    <div class="cat-bar">
+      <div class="cats">
+        <button class="cat-btn active" onclick="setCat(this,'all')">All</button>
+        <button class="cat-btn" onclick="setCat(this,'fresh')">Fresh</button>
+        <button class="cat-btn" onclick="setCat(this,'aged')">Aged</button>
+        <button class="cat-btn" onclick="setCat(this,'smoked')">Smoked</button>
+        <button class="cat-btn" onclick="setCat(this,'specialty')">Specialty</button>
+        <button class="cat-btn" onclick="setCat(this,'packs')">Gift Packs</button>
+        <button class="cat-btn" onclick="setCat(this,'accomp')">Accompaniments</button>
+      </div>
+      <button class="flt-btn" id="flt-toggle" onclick="toggleFlt()" aria-expanded="false">FILTERS <span id="flt-sign">+</span></button>
+    </div>
+
+    <div class="flt-panel" id="flt-panel">
+      <div>
+        <div class="flt-col-h">CHEESE <em>is</em></div>
+        <span class="ftag">Smooth</span><span class="ftag">Sharp</span><span class="ftag">Funky</span><span class="ftag">Mild</span><span class="ftag">Aged</span><span class="ftag">Fresh</span><span class="ftag">Smoked</span><span class="ftag">Creamy</span><span class="ftag">Tangy</span><span class="ftag">Crumbly</span>
+      </div>
+      <div>
+        <div class="flt-col-h">PERFECT FOR <em>a</em></div>
+        <span class="ftag">Picnic</span><span class="ftag">Party</span><span class="ftag">Wine Night</span><span class="ftag">Gifting</span><span class="ftag">Movie Night</span><span class="ftag">Cooking</span><span class="ftag">Grilling</span><span class="ftag">Holiday</span><span class="ftag">Cheese Board</span><span class="ftag">Daily Use</span>
+      </div>
+      <div>
+        <div class="flt-col-h">FOR FEELING</div>
+        <span class="ftag">Adventurous</span><span class="ftag">Comforting</span><span class="ftag">Sophisticated</span><span class="ftag">Playful</span><span class="ftag">Nostalgic</span><span class="ftag">Bold</span><span class="ftag">Curious</span><span class="ftag">Indulgent</span>
+      </div>
+      <div>
+        <div class="flt-col-h">PAIRS <em>with</em></div>
+        <span class="ftag">Wine</span><span class="ftag">Beer</span><span class="ftag">Crackers</span><span class="ftag">Bread</span><span class="ftag">Fruits</span><span class="ftag">Chutney</span><span class="ftag">Honey</span><span class="ftag">Dosa</span><span class="ftag">Pasta</span><span class="ftag">South Indian</span>
+      </div>
+      <div class="fdiv"></div>
+      <div class="fright">
+        <div class="fr-hdr">FILTER <em style="font-style:italic;font-weight:300;text-transform:none;letter-spacing:0">by</em><span class="fr-rst">RESET</span></div>
+        <div class="frow"><span>MILK TYPE</span><span class="frow-v">Select option ▾</span></div>
+        <div class="frow"><span>TEXTURE</span><span class="frow-v">Select option ▾</span></div>
+        <div class="frow"><span>ORIGIN</span><span class="frow-v">Select option ▾</span></div>
+        <div class="frow"><span>AGING</span><span class="frow-v">Select option ▾</span></div>
+        <div class="frow"><span>BRAND</span><span class="frow-v">Select option ▾</span></div>
+        <div class="frow"><span>TYPE</span><span class="frow-v">Select option ▾</span></div>
+      </div>
+    </div>
+
+    <div class="shop-h">CHEESE COLLECTION</div>
+    <div class="prod-grid" id="prod-grid"></div>
+    <div style="height:80px"></div>
+  </div>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="pg-about" class="pg">
+  <div class="about-pg">
+    <div class="about-hdr">
+      <p class="about-lbl">ABOUT CHEESE CORNER</p>
+      <h1 class="about-ttl">Madurai's Premier<br>Artisan Cheese Destination</h1>
+      <p class="about-body">Cheese Corner began as a simple idea: bring the world's finest cheeses to the heart of Madurai. What started as a gourmet store has grown into a community of cheese lovers, food enthusiasts, and curious palates. We source from the best producers — from the hills of Kodaikanal to the dairies of Europe.</p>
+    </div>
+    <div class="about-pgrid">
+      <img class="about-ph d" src="https://images.unsplash.com/photo-1558221693-89a565d7ecd8?w=800&q=85&auto=format&fit=crop" alt="Artisan cheese selection at a specialty food store" loading="lazy">
+      <img class="about-ph m" src="https://images.unsplash.com/photo-1707079288822-be30b3d1de72?w=800&q=85&auto=format&fit=crop" alt="Assorted artisan cheeses with varied textures on a wooden board" loading="lazy">
+    </div>
+    <div class="about-txt-s">
+      <div class="about-empty">🌿</div>
+      <div class="about-txt-r">
+        <h2>Why Cheese Corner?</h2>
+        <p>We believe great cheese should be accessible. Our curated selection spans soft and creamy fresh cheeses, rich aged varieties, artisanal smoked selections, and regional specialties from India and beyond.</p>
+        <p>Our knowledgeable team is passionate about helping you discover the perfect cheese for every occasion — whether you're building an impressive board, cooking a family meal, or simply treating yourself.</p>
+        <p>And soon, our café will open its doors — a space to sit, savour, and experience the world of cheese with curated pairings, events, and tasting menus.</p>
+      </div>
+    </div>
+    <div class="about-banner">
+      <img src="https://images.unsplash.com/photo-1646473315764-c6cd47fe74c3?w=1600&q=85&auto=format&fit=crop" alt="Intimate restaurant table set with candles and plates for a cheese tasting dinner" loading="lazy">
+      <div class="ab-overlay"></div>
+      <p class="ab-cap">Cheese tasting events — coming soon</p>
+    </div>
+    <footer>
+      <div class="ft-logo">🧀</div>
+      <div class="ft-contact"><p>info@cheesecorner.in</p><p>@cheesecorner.in</p></div>
+      <div class="ft-bot">
+        <div class="ft-links"><span>Privacy</span><span>My Account</span><span onclick="go('shop')">Gift Boxes</span></div>
+        <span class="ft-cta" onclick="go('contact')">CONTACT</span>
+        <div class="ft-links"><span>FAQ</span><span>Cheese Types</span><span>Glossary</span></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════ EVENTS ═══════════ -->
+<div id="pg-events" class="pg">
+  <div class="events-pg">
+    <div class="ev-hero">
+      <h1>Private Events<br>&amp; Tastings</h1>
+      <p>Curated cheese experiences for every occasion</p>
+    </div>
+    <div class="ev-grid">
+      <div class="ev-card">
+        <h2>Private Cheese Tasting</h2>
+        <p>Host an intimate guided tasting at Cheese Corner for your group. Our fromager will walk you through a selection of 5–8 cheeses with pairings and provenance stories. Perfect for birthdays, corporate gatherings, or a special evening with friends.</p>
+        <button class="ev-btn" onclick="go('contact')">ENQUIRE NOW</button>
+      </div>
+      <div class="ev-card">
+        <h2>Cheese Club</h2>
+        <p>Join our monthly Cheese Club — receive a curated box of 4 seasonal cheeses with tasting notes, pairing suggestions, and a recipe card. Delivered to your door or collected in-store. Limited memberships available.</p>
+        <button class="ev-btn" onclick="go('contact')">JOIN THE CLUB</button>
+      </div>
+      <div class="ev-card">
+        <h2>Gift Hampers</h2>
+        <p>Bespoke cheese hampers for gifting. Choose from our curated selections or let us build a custom hamper with your preferred varieties, accompaniments, and presentation. Corporate and bulk orders welcome.</p>
+        <button class="ev-btn" onclick="go('shop')">SHOP HAMPERS</button>
+      </div>
+      <div class="ev-card">
+        <h2>Café Launch Events</h2>
+        <p>Our café is opening soon. Register your interest to be among the first guests — intimate pairing dinners, guest fromager evenings, and launch tasting menus will be announced exclusively to registered guests first.</p>
+        <button class="ev-btn" onclick="go('contact')">REGISTER INTEREST</button>
+      </div>
+    </div>
+    <footer>
+      <div class="ft-logo">🧀</div>
+      <div class="ft-contact"><p>info@cheesecorner.in</p><p>@cheesecorner.in</p></div>
+      <div class="ft-bot">
+        <div class="ft-links"><span>Privacy</span><span>My Account</span><span onclick="go('shop')">Gift Boxes</span></div>
+        <span class="ft-cta" onclick="go('contact')">CONTACT</span>
+        <div class="ft-links"><span>FAQ</span><span>Cheese Types</span><span>Glossary</span></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════ RESERVATIONS ═══════════ -->
+<div id="pg-res" class="pg">
+  <div class="res-pg">
+    <div class="res-l">
+      <p class="res-ttl">RESERVATIONS</p>
+      <div class="res-widget">
+        <div class="res-wh">Book a Tasting</div>
+        <div class="res-field">📅 <input type="date" value="2026-05-11" aria-label="Date"></div>
+        <div class="res-field">🕐 <select aria-label="Time"><option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option></select></div>
+        <div class="res-field">👤 <select aria-label="Party size"><option>2 people</option><option>3 people</option><option>4 people</option><option>5 people</option><option>6 people</option></select></div>
+        <button class="res-sub">Find a Time</button>
+      </div>
+    </div>
+    <div class="res-r">
+      <p class="res-ih">BOOK YOUR RESERVATION ABOVE or call <a href="tel:+919489531976">94895 31976</a></p>
+      <p class="res-ip">Walk-ins are always welcome at our store. For a guided tasting experience, a reservation is encouraged to ensure our fromager is available for you.</p>
+      <p class="res-ip">Our outdoor seating (opening with the café) will be first come, first serve.</p>
+      <p class="res-ip">Tastings are limited to 90 minutes per group to ensure quality for all guests.</p>
+      <p class="res-ip">For groups of 7 or more please email <a href="mailto:info@cheesecorner.in">info@cheesecorner.in</a> or call <a href="tel:+919489531976">94895 31976</a> and provide:</p>
+      <ul class="res-list">
+        <li>NAME</li>
+        <li>DATE AND TIME</li>
+        <li>PARTY SIZE</li>
+        <li>PHONE NUMBER</li>
+        <li>OCCASION (optional)</li>
+      </ul>
+      <p class="res-ip">Store hours: Mon–Thu 10AM–8PM, Fri–Sat 10AM–9PM, Sun 11AM–7PM.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="pg-contact" class="pg">
+  <div class="contact-pg">
+    <div class="contact-inner">
+      <div class="ct-map-col">
+        <div class="map-ph" role="img" aria-label="Map showing Cheese Corner location in Madurai">
+          <div class="map-streets"></div>
+          <div class="map-pin" aria-hidden="true">🧀</div>
+        </div>
+      </div>
+      <div class="ct-div" aria-hidden="true"></div>
+      <div class="ct-info">
+        <h1 class="ct-h">GET IN TOUCH</h1>
+        <div class="ct-grid">
+          <div class="ct-row"><span class="ct-lbl">ADDRESS</span><span class="ct-val">4/4, Vallabhai Road, Chokkikulam, Madurai – 625002</span></div>
+          <div class="ct-row"><span class="ct-lbl">PHONE</span><span class="ct-val"><a href="tel:+919489531976">94895 31976</a></span></div>
+          <div class="ct-row"><span class="ct-lbl">EMAIL</span><span class="ct-val"><a href="mailto:info@cheesecorner.in">info@cheesecorner.in</a></span></div>
+          <div class="ct-row"><span class="ct-lbl">INSTAGRAM</span><span class="ct-val"><a href="https://www.instagram.com/cheesecorner.in" target="_blank" rel="noopener">@cheesecorner.in</a></span></div>
+          <div class="ct-row"><span class="ct-lbl">WEBSITE</span><span class="ct-val">www.cheesecorner.in</span></div>
+        </div>
+      </div>
+    </div>
+    <section class="nl-sec">
+      <h2 class="nl-h">STAY UPDATED</h2>
+      <form class="nl-form" onsubmit="return false">
+        <span class="nl-p">(</span>
+        <input type="email" class="nl-input" placeholder="enter your email address" aria-label="Email for updates">
+        <span class="nl-p">)</span>
+      </form>
+    </section>
+    <footer>
+      <div class="ft-logo">🧀</div>
+      <div class="ft-contact"><p>info@cheesecorner.in</p><p>@cheesecorner.in</p></div>
+      <div class="ft-bot">
+        <div class="ft-links"><span>Privacy</span><span>My Account</span><span onclick="go('shop')">Gift Boxes</span></div>
+        <span class="ft-cta">CONTACT</span>
+        <div class="ft-links"><span>FAQ</span><span>Cheese Types</span><span>Glossary</span></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-ov" id="cart-ov" onclick="closeCart()" aria-hidden="true"></div>
+<div class="cart-drw" id="cart-drw" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <div class="cart-hdr">
+    <span class="cart-ttl">YOUR CART</span>
+    <button class="cart-x" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-body"><p class="cart-empty">Your cart is empty</p></div>
+  <div class="cart-foot">
+    <button class="cart-cont" onclick="closeCart();go('shop')">CONTINUE SHOPPING</button>
+  </div>
+</div>
+
+<script>
+const PAGES = ['home','menu','shop','about','events','res','contact'];
+const nav = document.getElementById('nav');
+let curPage = 'home';
+
+function go(name) {
+  const outgoing = document.querySelector('.pg.active');
+  if (outgoing && outgoing.id !== 'pg-' + name) {
+    outgoing.style.transition = 'opacity 0.15s';
+    outgoing.style.opacity = '0';
+    setTimeout(function() {
+      PAGES.forEach(function(p) {
+        const el = document.getElementById('pg-' + p);
+        if (el) {
+          el.classList.toggle('active', p === name);
+          el.style.opacity = '';
+          el.style.transition = '';
+        }
+      });
+      curPage = name;
+      window.scrollTo(0, 0);
+      updateNav(name, 0);
+      const incoming = document.getElementById('pg-' + name);
+      if (incoming) {
+        incoming.style.opacity = '0';
+        incoming.style.transition = 'opacity 0.15s';
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() { incoming.style.opacity = '1'; });
+        });
+      }
+    }, 150);
+  } else {
+    PAGES.forEach(function(p) {
+      const el = document.getElementById('pg-' + p);
+      if (el) el.classList.toggle('active', p === name);
+    });
+    curPage = name;
+    window.scrollTo(0, 0);
+    updateNav(name, 0);
+  }
+}
+
+function updateNav(page, scrollY) {
+  nav.classList.remove('on-green','on-black','scrolled');
+  if (page === 'home') {
+    const heroH = document.querySelector('.hero') ? document.querySelector('.hero').offsetHeight : 600;
+    if (scrollY > heroH - 80) nav.classList.add('scrolled');
+    else nav.classList.add('on-green');
+  } else if (page === 'menu') {
+    nav.classList.add('on-black');
+  } else {
+    nav.classList.add('scrolled');
+  }
+}
+
+window.addEventListener('scroll', function() { updateNav(curPage, window.scrollY); });
+
+function openCart() {
+  document.getElementById('cart-ov').classList.add('open');
+  document.getElementById('cart-drw').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-ov').classList.remove('open');
+  document.getElementById('cart-drw').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function toggleMobileNav() {
+  const mn = document.getElementById('mob-nav');
+  const btn = document.getElementById('ham-btn');
+  const open = mn.classList.toggle('open');
+  mn.setAttribute('aria-hidden', String(!open));
+  btn.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+let fltOpen = false;
+function toggleFlt() {
+  fltOpen = !fltOpen;
+  document.getElementById('flt-panel').classList.toggle('open', fltOpen);
+  document.getElementById('flt-sign').textContent = fltOpen ? '−' : '+';
+  document.getElementById('flt-toggle').setAttribute('aria-expanded', fltOpen);
+}
+
+function setCat(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderProds(cat);
+}
+
+const PROD_IMGS = {
+  fresh:    'https://plus.unsplash.com/premium_photo-1691939610797-aba18030c15f?w=400&q=80&auto=format&fit=crop',
+  aged:     'https://images.unsplash.com/photo-1655662844300-e59c3d2e7587?w=400&q=80&auto=format&fit=crop',
+  smoked:   'https://images.unsplash.com/photo-1748274240572-b6d1479e5767?w=400&q=80&auto=format&fit=crop',
+  specialty:'https://images.unsplash.com/photo-1679832909602-1ccaf0cd0beb?w=400&q=80&auto=format&fit=crop',
+  packs:    'https://images.unsplash.com/photo-1508899203029-1c9eb493c9bd?w=400&q=80&auto=format&fit=crop',
+  accomp:   'https://plus.unsplash.com/premium_photo-1663957861996-8093b48a22e6?w=400&q=80&auto=format&fit=crop'
+};
+
+const PRODS = [
+  {n:'Mozzarella Cheese',t:'Fresh',p:'₹180 / 200g',cat:'fresh'},
+  {n:'Buffalo Mozzarella',t:'Fresh',p:'₹320 / 200g',cat:'fresh'},
+  {n:'Bocconcini',t:'Fresh',p:'₹280 / 200g',cat:'fresh'},
+  {n:'Ricotta',t:'Fresh',p:'₹220 / 250g',cat:'fresh'},
+  {n:'Cream Cheese',t:'Fresh',p:'₹190 / 200g',cat:'fresh'},
+  {n:'Mascarpone',t:'Fresh',p:'₹350 / 250g',cat:'fresh'},
+  {n:'Gouda Cheese',t:'Aged',p:'₹420 / 250g',cat:'aged'},
+  {n:'Cheddar Cheese',t:'Aged',p:'₹380 / 250g',cat:'aged'},
+  {n:'Edam Cheese',t:'Aged',p:'₹360 / 250g',cat:'aged'},
+  {n:'Emmental Cheese',t:'Aged',p:'₹480 / 250g',cat:'aged'},
+  {n:'Parmesan Cheese',t:'Aged',p:'₹520 / 200g',cat:'aged'},
+  {n:'Extra Sharp Cheddar',t:'Aged',p:'₹440 / 200g',cat:'aged'},
+  {n:'Colby Cheddar',t:'Aged',p:'₹390 / 250g',cat:'aged'},
+  {n:'Smoked Gouda',t:'Smoked',p:'₹460 / 250g',cat:'smoked'},
+  {n:'Smoked Edam',t:'Smoked',p:'₹440 / 250g',cat:'smoked'},
+  {n:'Smoked Mozzarella',t:'Smoked',p:'₹380 / 200g',cat:'smoked'},
+  {n:'Blue Cheese',t:'Specialty',p:'₹650 / 150g',cat:'specialty'},
+  {n:'Feta Cheese',t:'Specialty',p:'₹420 / 200g',cat:'specialty'},
+  {n:'Goat Cheese',t:'Specialty',p:'₹480 / 150g',cat:'specialty'},
+  {n:'Gruyere Cheese',t:'Specialty',p:'₹580 / 200g',cat:'specialty'},
+  {n:'Pepper Gouda',t:'Specialty',p:'₹460 / 250g',cat:'specialty'},
+  {n:'Cumin Gouda',t:'Specialty',p:'₹470 / 250g',cat:'specialty'},
+  {n:'Cheese Corner Gift Box',t:'Gift Pack',p:'₹999',cat:'packs'},
+  {n:'Cheese Lover\'s Hamper',t:'Gift Pack',p:'₹1,499',cat:'packs'},
+  {n:'Fig Jam',t:'Accompaniment',p:'₹249',cat:'accomp'},
+  {n:'Mango Chutney',t:'Accompaniment',p:'₹199',cat:'accomp'},
+  {n:'Artisan Crackers',t:'Accompaniment',p:'₹180',cat:'accomp'},
+];
+
+function renderProds(cat) {
+  const grid = document.getElementById('prod-grid');
+  const items = cat === 'all' ? PRODS : PRODS.filter(function(p) { return p.cat === cat; });
+  grid.innerHTML = items.map(function(p) {
+    return '<div class="prod" tabindex="0" role="button" aria-label="' + p.n + ', ' + p.t + ', ' + p.p + '">' +
+      '<div class="prod-ph"><img src="' + (PROD_IMGS[p.cat] || PROD_IMGS.fresh) + '" alt="' + p.n + '" loading="lazy"></div>' +
+      '<p class="prod-type">' + p.t + '</p>' +
+      '<p class="prod-name">' + p.n + '</p>' +
+      '<p class="prod-price">' + p.p + '</p>' +
+      '</div>';
+  }).join('');
+}
+
+renderProds('all');
+
+document.querySelectorAll('[tabindex="0"]').forEach(function(el) {
+  el.addEventListener('keydown', function(e) { if (e.key === 'Enter') el.click(); });
+});
+</script>
+</body>
+</html>
